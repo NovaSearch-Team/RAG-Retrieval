@@ -131,6 +131,10 @@ class LLMRanker(BaseRanker):
             cutoff_layers=cutoff_layers,
             enable_tqdm=False
         )
+        # compute_score returns a scalar for a single query-document pair.
+        if len(sentence_pairs) == 1:
+            all_scores = [all_scores]
+
         ranked_results = [
             Result(doc_id=doc_id, text=doc, score=score, rank=idx + 1)
             for idx, (doc_id, doc, score) in enumerate(

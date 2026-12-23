@@ -106,6 +106,9 @@ class CorssEncoderRanker(BaseRanker):
         doc_ids = list(range(len(docs)))
         sentence_pairs=[ [query,doc]  for doc in docs]
         all_scores = self.compute_score(sentence_pairs,batch_size,max_length,normalize=normalize,enable_tqdm=False)
+        # compute_score returns a scalar for a single query-document pair.
+        if len(sentence_pairs) == 1:
+            all_scores = [all_scores]
 
         ranked_results = [
             Result(doc_id=doc_id, text=doc, score=score, rank=idx + 1)
